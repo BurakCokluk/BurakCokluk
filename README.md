@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/burakcokluk/">
+  <a href="https://www.linkedin.com/in/coklukburak/">
     <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
   </a>
   <a href="https://github.com/BurakCokluk">
@@ -233,7 +233,7 @@ I'm interested in collaborating on projects involving:
 - AI-Powered Engineering Solutions
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/burakcokluk/">
+  <a href="https://www.linkedin.com/in/coklukburak/">
     <img src="https://img.shields.io/badge/Let's%20Connect-LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="Connect on LinkedIn"/>
   </a>
 </p>
