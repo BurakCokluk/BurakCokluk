@@ -1,29 +1,46 @@
-name: Generate Pac-Man contribution graph
+
+name: Generate Pac-Man Contribution Graph
 
 on:
+  # Run automatically every day at 00:00 UTC
   schedule:
-    - cron: "0 */24 * * *"   # günde 1
-  workflow_dispatch:          # elle tetiklemek için
-  push:
-    branches: [ main ]
+    - cron: "0 0 * * *"
 
+  # Allow manual execution
+  workflow_dispatch:
+
+  # Run whenever main branch is updated
+  push:
+    branches:
+      - main
+
+# GitHub Actions permissions
 permissions:
   contents: write
 
+# Prevent overlapping workflow runs
+concurrency:
+  group: pacman-contribution-graph
+  cancel-in-progress: true
+
 jobs:
   generate:
+    name: Generate and Publish Pac-Man Graph
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
+
     steps:
-      - name: Generate pacman-contribution-graph.svg
+      # Generate contribution graph SVG files
+      - name: Generate Pac-Man Contribution Graph
         uses: abozanona/pacman-contribution-graph@main
         with:
           github_user_name: ${{ github.repository_owner }}
-        env:
-          # bazı durumlarda GraphQL rate-limit için token gerekir; otomatik token'ı iletiriz
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          games: pacman
+          hide_month_labels: 'false'
 
-      - name: Publish to output branch
+      # Publish generated SVG files to output branch
+      - name: Publish SVGs to Output Branch
         uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
